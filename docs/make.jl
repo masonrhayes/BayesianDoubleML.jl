@@ -12,7 +12,8 @@ notebooks = [
     ("MCMC Example", joinpath(@__DIR__, "..", "examples", "MCMC", "mcmc_example.jl")),
     ("ADVI Example", joinpath(@__DIR__, "..", "examples", "ADVI", "advi_example.jl")),
     ("VMP Example", joinpath(@__DIR__, "..", "examples", "VMP", "vmp_example.jl")),
-    ("BayesDR Example", joinpath(@__DIR__, "..", "examples", "BDR", "bdr_example.jl"))
+    ("BayesDR Example", joinpath(@__DIR__, "..", "examples", "BDR", "bdr_example.jl")),
+    ("Bayesian DiD", joinpath(@__DIR__, "..", "examples", "BDiD", "bdid_example.jl"))
 ]
 
 # Output directory for notebooks in documentation
@@ -75,12 +76,15 @@ println("✓ Pluto notebooks built successfully")
 DocMeta.setdocmeta!(BayesianDoubleML, :DocTestSetup, :(using BayesianDoubleML); recursive = true)
 
 makedocs(
+    root = @__DIR__,
     sitename = "BayesianDoubleML.jl",
     modules = [BayesianDoubleML],
     format = Documenter.HTML(
         mathengine = MathJax3(),
         prettyurls = false,
         canonical = "https://masonrhayes.github.io/BayesianDoubleML.jl/",
+        # Pluto embeds both DiD figures directly in the generated page.
+        size_threshold_ignore = ["examples/bdid_example.md"],
         assets = String[],
     ),
     pages = [
@@ -91,6 +95,7 @@ makedocs(
             "ADVI Example" => "examples/advi_example.md",
             "VMP Example" => "examples/vmp_example.md",
             "BayesDR Example" => "examples/bdr_example.md",
+            "Bayesian DiD" => "examples/bdid_example.md",
         ],
         "API Reference" => "api_reference.md",
     ],

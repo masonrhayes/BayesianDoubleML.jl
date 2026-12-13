@@ -533,6 +533,10 @@ function Base.show(io::IO, ct::BDMLCoeftable)
     println(io, "="^70)
     parameter_label = if ct.coefnames == ["ATE"]
         "ATE (average treatment effect)"
+    elseif ct.coefnames == ["ATT"]
+        "ATT (average treatment effect on the treated)"
+    elseif all(name -> startswith(name, "ATT("), ct.coefnames)
+        "Group-time ATT(g, t)"
     elseif all(name -> startswith(name, "E[Y("), ct.coefnames)
         "Exposure-response curve E[Y(t)]"
     else
@@ -542,7 +546,13 @@ function Base.show(io::IO, ct::BDMLCoeftable)
     println(io, "Model type: $(ct.model_type)")
     println(io, "Inference method: $(ct.method_type)")
     interval_label = ct.interval_type === :confidence ? "Confidence interval level" : "Credible interval level"
-    interval_suffix = ct.interval_type === :credible ? " (HPD)" : ""
+    interval_suffix = if ct.interval_type === :credible
+        " (HPD)"
+    elseif ct.interval_type === :credible_quantile
+        " (equal-tailed)"
+    else
+        ""
+    end
     println(io, "$interval_label: $(round(ct.level * 100, digits = 1))%$interval_suffix")
     println(io, "Number of posterior samples: $(ct.nsamples)")
     println(io, "")
@@ -550,7 +560,7 @@ function Base.show(io::IO, ct::BDMLCoeftable)
     # Header - using Printf for consistent alignment
     Printf.@printf(
         io, "  %-9s %12s %12s %12s %12s\n",
-        "Parameter", "Estimate", "Std. Error", "MCSE", "P-value"
+        "Parameter", "Estimate", "Std. Error", "MCSE", ct.model_type in (:bayes_did, :staggered_bayes_did) ? "2× min tail" : "P-value"
     )
     Printf.@printf(
         io, "  %-9s %12s %12s %12s %12s\n",
@@ -567,7 +577,13 @@ function Base.show(io::IO, ct::BDMLCoeftable)
     end
 
     println(io, "")
-    heading = ct.interval_type === :confidence ? "Confidence Intervals:" : "HPD Credible Intervals:"
+    heading = if ct.interval_type === :confidence
+        "Confidence Intervals:"
+    elseif ct.interval_type === :credible_quantile
+        "Credible Intervals (Equal-Tailed):"
+    else
+        "HPD Credible Intervals:"
+    end
     println(io, heading)
     for i in 1:length(ct.coef)
         println(io, "  $(ct.coefnames[i]): [$(round(ct.cilower[i], digits = 4)), $(round(ct.ciupper[i], digits = 4))]")

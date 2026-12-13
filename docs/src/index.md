@@ -25,6 +25,7 @@ BayesianDoubleML.jl provides scalable and efficient Bayesian inference for causa
   - Collapsed VI (`CollapsedVI`), which integrates coefficients out analytically and runs ADVI on the low-dimensional marginal posterior
   - Variational Message Passing (`VMP`) with manual or RxInfer backends; `α` intervals include an effective residual-DF correction
   - Experimental Bayes-DR (`BayesDRModel` + `BayesDRMCMC`) for binary and continuous treatments
+  - Experimental [Bayesian Difference-in-Differences](@ref) for two-period, clustered and staggered panels
 - **Multiple AD Backends**: ReverseDiff, Mooncake, Zygote, ForwardDiff.
 
 ## The BDML Model

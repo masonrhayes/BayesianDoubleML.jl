@@ -181,6 +181,31 @@ model = BayesDRModel(df, :y, :d)
 
 This initial implementation supports continuous outcomes and linear additive nuisance models. It reports a posterior-corrected confidence interval, not a posterior credible interval.
 
+### Experimental Bayesian Difference-in-Differences
+
+Estimate the average treatment effect on the treated (ATT) from two-period panel data.
+Select pre-treatment covariates explicitly; the example data also contain both outcomes.
+
+```julia
+using BayesianDoubleML, Random
+
+df = make_did_SZ2020(1000; tau = 0.5, rng = Xoshiro(42))
+model = BayesDiDModel(df, :dy, :d; x_cols = [:X1, :X2, :X3, :X4])
+fit!(Xoshiro(123), model, BayesDiDDR(); n_samples = 5000)
+coeftable(model)
+credible_interval(model)
+```
+
+| Method | Use |
+|---|---|
+| `BayesDiDOR()` | Outcome regression without sample splitting |
+| `BayesDiDDR()` | Doubly robust estimation with five-fold cross-fitting |
+| `BayesDiDDR(n_folds = 1)` | Full-sample doubly robust estimation |
+| `BayesDiDDR(propensity = :gp_logit)` | Nonlinear GP propensity pilot |
+
+See the [user guide](docs/src/user_guide.md#bayesian-difference-in-differences) and
+[Pluto workbook](examples/BDiD/bdid_example.jl) for clustered and staggered designs.
+
 ## API Reference
 
 ### Core Functions

@@ -442,7 +442,82 @@ df_binary = make_plr_LML2025(
 )
 ```
 
+## Bayesian Difference-in-Differences
+
+Use [`BayesDiDModel`](@ref) to estimate the average treatment effect on the
+treated (ATT). Each row represents a unit observed before and after treatment.
+Code treated units as `1` and controls as `0`. Supply either the outcome change
+or the two outcome columns in chronological order. With a DataFrame, `x_cols`
+is required: select only pre-treatment covariates. Exclude outcomes, their
+difference, identifiers and treatment indicators.
+
+```@example did
+using BayesianDoubleML, Random
+df = make_did_SZ2020(500; tau = 0.5, rng = Xoshiro(42))
+x = [:X1, :X2, :X3, :X4]
+model = BayesDiDModel(df, :y0, :y1, :d; x_cols = x)
+# Equivalently: BayesDiDModel(df, :dy, :d; x_cols = x)
+fit!(Xoshiro(123), model, BayesDiDDR(); n_samples = 5000)
+coeftable(model)
+```
+
+[`BayesDiDOR`](@ref) fits the control outcome trend without splitting the sample.
+[`BayesDiDDR`](@ref) also estimates propensities. By default it trains pilots on
+each fold's complement and averages the five sets of fold draws with equal
+weights. Use `n_folds = 1` to fit both stages on the same sample. The default
+propensity is `:logit`; `:gp_logit` fits a nonlinear classifier. A custom
+`(X_train, D_train, X_eval)` callable must return one finite probability per
+evaluation row and be safe to call concurrently across folds.
+
+`extract_att(model)` returns the stored draws. `credible_interval(model)` uses
+the fitted level (default 95%); pass `method = :hpd` for the shortest interval.
+The coefficient table reports posterior SD and a two-sided posterior tail area
+about zero. `summary(model.result)` shows propensity clipping and convergence.
+Cross-fitted results distinguish off-fold pilot fits from posterior fits.
+Full-sample DR reuses one fit, counted once.
+
+### Clustered and staggered panels
+
+For clustered observations, pass `cluster_col = :cluster` to the DataFrame
+constructor or `clusters = ids` with arrays. The bootstrap weights clusters
+and cross-fitting keeps clusters intact. DR requires equal cluster sizes in
+each estimation sample. OR also supports unequal sizes.
+
+```@example did
+panel = make_staggered_did(450; rng = Xoshiro(7))
+sm = StaggeredBayesDiDModel(panel, :id, :time, :cohort, :y; x_cols = [:X1, :X2])
+fit!(Xoshiro(123), sm, BayesDiDDR(n_folds = 3); include_pretrends = true)
+group_time_table(sm)
+```
+
+Supply a balanced panel with one row per unit and period. Cohort is the
+first treated period; use `0`, `Inf` or `missing` for never-treated controls.
+Covariates and cluster IDs come from the earliest period. Each cohort uses
+the last observed period before treatment as its baseline. `include_pretrends`
+adds earlier placebo periods. Periods share folds and propensity predictions
+within a cohort. The results are marginal: `extract_att(sm)` maps `(cohort, time)`
+to draws, but draw indices across cells do not define a joint posterior.
+Multi-cell `vcov` is therefore unavailable.
+
+### Computation and diagnostics
+
+Draws condition on fitted Gaussian process (GP) hyperparameters. `n_samples`
+controls the number of posterior draws, not MCMC iterations. `max_iter` caps
+each optimization; `n_restarts` controls the number of starts. By default each
+in-fold GP runs once from its pilot solution. If convergence fails, inspect the
+summary and try increasing `max_iter` or disabling `warm_start_folds`.
+
+Dense GP fitting uses quadratic storage and cubic factorization time in the
+number of controls. `:gp_logit` also factors a matrix over all training units.
+Julia threads can parallelize cells, folds or restarts, with separate workspaces.
+Bootstrap weights are processed in batches to limit memory as draws increase.
+See the [worked example](examples/bdid_example.md).
+
+Algorithm and appendix numbers follow Breunig et al. (2024, version 4).
+
 ## References
+
+- Breunig, C., Liu, R., & Yu, Z. (2024). *Semiparametric Bayesian difference-in-differences* ([version 4](https://arxiv.org/abs/2412.04605v4)). arXiv. https://doi.org/10.48550/arxiv.2412.04605
 
 - DiTraglia, F.J. & Liu, L. (2025). "Bayesian Double Machine Learning for Causal Inference". arXiv:2508.12688v1.
 - Chernozhukov, V., et al. (2018). "Double/debiased machine learning for treatment and structural parameters". The Econometrics Journal, 21(1), C1-C68.

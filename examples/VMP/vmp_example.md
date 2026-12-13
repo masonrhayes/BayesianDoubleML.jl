@@ -26,7 +26,7 @@
     # This information is used for caching.
     [PlutoStaticHTML.State]
     input_sha = "675f0693015eb952020e31e0e5c32e76d2cbbd6657c9718dc0846ddc90ffaa44"
-    julia_version = "1.13.0"
+    julia_version = "1.13.4"
 -->
 
 
@@ -96,10 +96,10 @@ Number of posterior samples: 2000
 
   Parameter     Estimate   Std. Error         MCSE      P-value
   ---------     --------   ----------         ----      -------
-  α               1.9557       0.1923       0.0000       0.0000
+  α               1.9570       0.1856       0.0000       0.0000
 
 HPD Credible Intervals:
-  α: [1.5583, 2.301]
+  α: [1.5883, 2.3101]
 
 Diagnostics:
   Final Diagnostic: -664.99
@@ -129,7 +129,7 @@ df2 = make_plr_DTL2025(n2, p2, 2.0; alpha = alpha_true, rng = rng);</code></pre>
     @assert lower_p &lt; upper_p
     @bind p2 Slider(lower_p:10:upper_p, show_value = true, default = default_p)
 end</code></pre>
-<bond def="p2" unique_id="yhmdmhnxaenu"><input max="16" min="1" type="range" value="6"/><script>
+<bond def="p2" unique_id="qfwgukzqlznz"><input max="16" min="1" type="range" value="6"/><script>
 					const input_el = currentScript.previousElementSibling
 					const output_el = currentScript.nextElementSibling
 					const displays = ["50", "60", "70", "80", "90", "100", "110", "120", "130", "140", "150", "160", "170", "180", "190", "200"]
@@ -178,10 +178,10 @@ Number of posterior samples: 2000
 
   Parameter     Estimate   Std. Error         MCSE      P-value
   ---------     --------   ----------         ----      -------
-  α               0.0859       1.1337       0.0000       0.9020
+  α               0.0984       1.1328       0.0000       0.9290
 
 HPD Credible Intervals:
-  α: [-2.3051, 2.2193]
+  α: [-2.1992, 2.3046]
 
 Diagnostics:
   Final Diagnostic: -232.31
@@ -222,10 +222,10 @@ Number of posterior samples: 2000
 
   Parameter     Estimate   Std. Error         MCSE      P-value
   ---------     --------   ----------         ----      -------
-  α               1.9566       0.1922       0.0000       0.0000
+  α               1.9499       0.1940       0.0000       0.0000
 
 HPD Credible Intervals:
-  α: [1.5604, 2.3082]
+  α: [1.5921, 2.3452]
 
 Diagnostics:
   Final Diagnostic: -665.01

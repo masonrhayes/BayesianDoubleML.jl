@@ -26,7 +26,7 @@
     # This information is used for caching.
     [PlutoStaticHTML.State]
     input_sha = "2ac380b3391488c26c8794413fef1f99497a0ca4d2a14ddc54fb770adb997909"
-    julia_version = "1.13.0"
+    julia_version = "1.13.4"
 -->
 
 

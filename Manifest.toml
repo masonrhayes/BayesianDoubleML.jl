@@ -2,7 +2,7 @@
 
 julia_version = "1.13.3"
 manifest_format = "2.1"
-project_hash = "5305f9e250c1a1cd3baf483d722df357072194fd"
+project_hash = "97d02e8eb523adebf60cc1534c59f1a55783109d"
 
 [[deps.ADTypes]]
 deps = ["PrecompileTools"]
@@ -364,7 +364,7 @@ version = "1.6.0"
     Reactant = "3c362404-f566-11ee-1572-e11a4b42c853"
 
 [[deps.BayesianDoubleML]]
-deps = ["ADTypes", "AdvancedVI", "Bijectors", "DataFrames", "DifferentiationInterface", "Distributions", "FlexiChains", "LinearAlgebra", "LogDensityProblems", "LogDensityProblemsAD", "NaNMath", "Optimisers", "Polynomials", "Printf", "Random", "ReverseDiff", "Statistics", "StatsAPI", "Turing", "UnicodePlots"]
+deps = ["ADTypes", "AdvancedVI", "Bijectors", "DataFrames", "DifferentiationInterface", "Distributions", "FlexiChains", "LinearAlgebra", "LogDensityProblems", "LogDensityProblemsAD", "NaNMath", "Optim", "Optimisers", "Polynomials", "Printf", "Random", "ReverseDiff", "Statistics", "StatsAPI", "Turing", "UnicodePlots"]
 path = "."
 uuid = "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
 version = "0.2.2"

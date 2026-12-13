@@ -26,7 +26,7 @@
     # This information is used for caching.
     [PlutoStaticHTML.State]
     input_sha = "375aa1809867455d3785a6b26c663388478e5824d9239679198143fd8aa798b6"
-    julia_version = "1.13.0"
+    julia_version = "1.13.4"
 -->
 
 
@@ -101,13 +101,13 @@ Number of posterior samples: 2000
 
   Parameter     Estimate   Std. Error         MCSE      P-value
   ---------     --------   ----------         ----      -------
-  α               1.9507       0.1927       0.0000       0.0000
+  α               1.9475       0.1959       0.0000       0.0000
 
 HPD Credible Intervals:
-  α: [1.5906, 2.3358]
+  α: [1.565, 2.3357]
 
 Diagnostics:
-  Final ELBO: -668.63
+  Final ELBO: -667.83
 </pre>
 
 
@@ -121,7 +121,7 @@ Diagnostics:
     @assert lower_p &lt; upper_p
     @bind p2 Slider(lower_p:10:upper_p, show_value = true, default = default_p)
 end</code></pre>
-<bond def="p2" unique_id="xeggrcodzyau"><input max="16" min="1" type="range" value="6"/><script>
+<bond def="p2" unique_id="abbebfwvdupx"><input max="16" min="1" type="range" value="6"/><script>
 					const input_el = currentScript.previousElementSibling
 					const output_el = currentScript.nextElementSibling
 					const displays = ["50", "60", "70", "80", "90", "100", "110", "120", "130", "140", "150", "160", "170", "180", "190", "200"]
@@ -179,13 +179,13 @@ Number of posterior samples: 2000
 
   Parameter     Estimate   Std. Error         MCSE      P-value
   ---------     --------   ----------         ----      -------
-  α               0.1941       2.1195       0.0000       0.9200
+  α              -0.0329       2.1985       0.0000       0.9810
 
 HPD Credible Intervals:
-  α: [-4.015, 4.4263]
+  α: [-4.1415, 4.1987]
 
 Diagnostics:
-  Final ELBO: -230.94
+  Final ELBO: -229.47
 </pre>
 
 <!-- PlutoStaticHTML.End -->

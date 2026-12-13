@@ -44,6 +44,7 @@ using Random
 using ReverseDiff
 using Statistics
 using NaNMath
+import Optim
 using Optimisers
 using LogDensityProblems
 using UnicodePlots
@@ -71,6 +72,9 @@ include("coeftable.jl")    # StatsAPI-compliant coeftable with HPD intervals
 
 # Summary and visualization
 include("summary.jl")
+
+# Semiparametric Bayesian Difference-in-Differences (Breunig, Liu, & Yu, 2024/2026)
+include("bdid/bayes_did.jl")
 
 # Data Generating Processes (for simulations)
 include("datasets/dgp.jl")

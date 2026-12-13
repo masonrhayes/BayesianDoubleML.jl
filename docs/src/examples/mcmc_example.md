@@ -26,7 +26,7 @@
     # This information is used for caching.
     [PlutoStaticHTML.State]
     input_sha = "b0cfc405be5facbe7079438f3b2cfbf3f8ca82a35d8e5a7acd0217ab06c43c4f"
-    julia_version = "1.13.0"
+    julia_version = "1.13.4"
 -->
 
 
@@ -102,13 +102,13 @@ Number of posterior samples: 1600
 
   Parameter     Estimate   Std. Error         MCSE      P-value
   ---------     --------   ----------         ----      -------
-  α               1.9161       0.1945       0.0023       0.0000
+  α               1.9194       0.1999       0.0023       0.0000
 
 HPD Credible Intervals:
-  α: [1.5643, 2.3046]
+  α: [1.5388, 2.3112]
 
 Diagnostics:
-  Effective Sample Size (ESS): 893.4
+  Effective Sample Size (ESS): 753.0
 </pre>
 
 <!-- PlutoStaticHTML.End -->

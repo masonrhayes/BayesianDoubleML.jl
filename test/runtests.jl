@@ -31,6 +31,10 @@ end
     include("bayes_dr.jl")
 end
 
+@safetestset "Semiparametric Bayesian DiD" begin
+    include("bayes_did.jl")
+end
+
 # Phase 2: Inference method tests (slower, involves sampling)
 # These tests verify MCMC, CollapsedVI, and VMP inference work correctly
 println("\n=== Phase 2: Inference Methods ===")

@@ -8,6 +8,8 @@ BayesianDoubleML.AbstractBDMLModel
 BayesianDoubleML.BDMLBasicModel
 BayesianDoubleML.BDMLHierarchicalModel
 BayesianDoubleML.BayesDRModel
+BayesianDoubleML.BayesDiDModel
+BayesianDoubleML.StaggeredBayesDiDModel
 BayesianDoubleML.BDMLModel
 ```
 
@@ -32,6 +34,8 @@ BayesianDoubleML.CollapsedMCMCMethod
 BayesianDoubleML.CollapsedVIMethod
 BayesianDoubleML.VMPMethod
 BayesianDoubleML.BayesDRMCMCMethod
+BayesianDoubleML.BayesDiDORMethod
+BayesianDoubleML.BayesDiDDRMethod
 BayesianDoubleML.AbstractVMPBackend
 BayesianDoubleML.RxInferVMP
 BayesianDoubleML.ManualCoordinateAscentVMP
@@ -50,6 +54,13 @@ BayesianDoubleML.CollapsedMCMC
 BayesianDoubleML.CollapsedVI
 BayesianDoubleML.VMP
 BayesianDoubleML.BayesDRMCMC
+```
+
+### Difference-in-Differences
+
+```@docs
+BayesianDoubleML.BayesDiDOR
+BayesianDoubleML.BayesDiDDR
 ```
 
 ### Method Traits
@@ -80,6 +91,9 @@ BayesianDoubleML.BDMLVIResult
 BayesianDoubleML.BDMLVMPResult
 BayesianDoubleML.BayesDRResult
 BayesianDoubleML.BayesDRCurveResult
+BayesianDoubleML.BayesDiDResult
+BayesianDoubleML.StaggeredBayesDiDResult
+BayesianDoubleML.GPHyperparameters
 BayesianDoubleML.BDMLData
 BayesianDoubleML.StandardizationStats
 ```
@@ -88,6 +102,8 @@ BayesianDoubleML.StandardizationStats
 
 ```@docs
 BayesianDoubleML.extract_alpha
+BayesianDoubleML.extract_att
+BayesianDoubleML.group_time_table
 ```
 
 ## Statistical Functions
@@ -131,6 +147,8 @@ BayesianDoubleML.average_derivative
 
 ```@docs
 BayesianDoubleML.credible_interval
+BayesianDoubleML.make_did_SZ2020
+BayesianDoubleML.make_staggered_did
 ```
 
 ## Visualization
